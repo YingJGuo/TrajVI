@@ -66,7 +66,7 @@ number of frames. Folder-based input is also supported with
 
 ## Model Availability
 
-The model implementation and pretrained weights are temporarily unavailable.
+The model implementation and pretrained weights will be released after the paper is accepted.
 
 ## Evaluation
 
