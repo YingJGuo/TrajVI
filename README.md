@@ -24,7 +24,7 @@ and trajectory-aware temporal refinement (TTR).
 
 ## Results
 
-On the Endo-STTN benchmark, the released Full V4 model obtains **32.72 dB** PSNR-Crop and **0.8684** SSIM-Crop:
+On the Endo-STTN benchmark, the Full V4 model obtains **32.72 dB** PSNR-Crop and **0.8684** SSIM-Crop:
 
 
 <div align="center">
@@ -64,60 +64,9 @@ Each frame archive and its matching mask archive should contain the same
 number of frames. Folder-based input is also supported with
 `--storage-format folder`.
 
-## Pretrained Weights
+## Model Availability
 
-Download the pretrained weights from
-[Google Drive](https://drive.google.com/drive/folders/1KLLVyYrOpX2DYMicZEWu4UEP0yzbpuOW?usp=sharing)
-and place all files in `weights/`:
-
-```text
-weights/
-├── gen_best_psnr.pth
-├── raft-things.pth
-├── recurrent_flow_completion.pth
-└── scaled_offline.pth
-```
-
-## Inference
-
-Run the Full V4 model from the repository root:
-
-```bash
-python infer.py \
-  --data-root /path/to/data \
-  --dataset-name Endo_STTN \
-  --split test \
-  --storage-format zip \
-  --frame-dir JPEGImages \
-  --mask-dir AnnotationsShifted \
-  --checkpoint weights/gen_best_psnr.pth \
-  --raft-checkpoint weights/raft-things.pth \
-  --flow-checkpoint weights/recurrent_flow_completion.pth \
-  --cotracker-checkpoint weights/scaled_offline.pth \
-  --output-root results/trajvi_full_v4 \
-  --gpus 0
-```
-
-The generated MP4 and lossless frame results are saved under:
-
-```text
-results/trajvi_full_v4/video_name/
-├── inpaint_out.mp4
-└── overlaid/notshifted/frameresult/*.png
-```
-
-Useful options:
-
-```bash
-# Run selected videos.
-python infer.py ... --video VIDEO_NAME
-
-# Run a short smoke test.
-python infer.py ... --video VIDEO_NAME --max-frames 60
-
-# Use multiple GPUs.
-python infer.py ... --gpus 0 1
-```
+The model implementation and pretrained weights are temporarily unavailable.
 
 ## Evaluation
 
